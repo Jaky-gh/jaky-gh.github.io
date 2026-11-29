@@ -18,16 +18,11 @@ This guide covers common issues and their solutions. For more information, see [
     - [Site looks broken after deployment](#site-looks-broken-after-deployment)
     - [Theme colors not applying](#theme-colors-not-applying)
   - [Content Not Appearing](#content-not-appearing)
-    - [Blog posts not showing up](#blog-posts-not-showing-up)
-    - [Publications not displaying](#publications-not-displaying)
     - [Images not loading](#images-not-loading)
   - [Configuration Issues](#configuration-issues)
     - [YAML syntax errors](#yaml-syntax-errors)
-    - [Feed (RSS/Atom) not working](#feed-rssatom-not-working)
     - [Search not working](#search-not-working)
   - [Feature-Specific Issues](#feature-specific-issues)
-    - [Comments (Giscus) not appearing](#comments-giscus-not-appearing)
-    - [Related posts broken](#related-posts-broken)
     - [Code formatting issues](#code-formatting-issues)
   - [Getting Help](#getting-help)
 
@@ -201,56 +196,6 @@ bundle exec jekyll serve --port 5000
 
 ## Content Not Appearing
 
-### Blog posts not showing up
-
-**Problem:** Created a post in `_posts/` but it's not on the blog page.
-
-**Checklist:**
-
-- [ ] Filename format is correct: `YYYY-MM-DD-title.md` (e.g., `2024-01-15-my-post.md`)
-- [ ] File is in the `_posts/` directory (not in a subdirectory)
-- [ ] Post has required frontmatter:
-  ```markdown
-  ---
-  layout: post
-  title: My Post Title
-  date: 2024-01-15
-  ---
-  ```
-- [ ] Post date is NOT in the future (Jekyll doesn't publish future-dated posts by default)
-- [ ] Blog posts are enabled in `_config.yml`: `blog_page: true`
-
-**To fix:**
-
-1. Check the filename format (uppercase, dashes, no spaces)
-2. Verify the date is today or in the past
-3. Rebuild: `bundle exec jekyll build` and check for error messages
-
----
-
-### Publications not displaying
-
-**Problem:** You added a BibTeX entry to `papers.bib` but it's not showing on the publications page.
-
-**Checklist:**
-
-- [ ] File is at `_bibliography/papers.bib`
-- [ ] BibTeX syntax is correct (check for missing commas, unmatched braces)
-- [ ] Entry has a unique citation key: `@article{einstein1905, ...}`
-- [ ] Publication page is enabled: Check `publications_page: true` in `_config.yml`
-
-**To debug BibTeX errors:**
-
-```bash
-# Local Ruby setup
-bundle exec jekyll build 2>&1 | grep -i bibtex
-
-# Docker
-docker compose run --rm web jekyll build 2>&1 | grep -i bibtex
-```
-
----
-
 ### Images not loading
 
 **Problem:** Image paths broken or showing as missing.
@@ -271,15 +216,8 @@ docker compose run --rm web jekyll build 2>&1 | grep -i bibtex
 
 2. **Check the file exists:**
    - Personal images: `assets/img/`
-   - Paper PDFs: `assets/pdf/`
+   - PDFs: `assets/pdf/`
    - Use lowercase filenames, no spaces
-
-3. **For BibTeX PDF links:**
-   ```bibtex
-   @article{mykey,
-     pdf={my-paper.pdf},  % File should be at assets/pdf/my-paper.pdf
-   }
-   ```
 
 ---
 
@@ -323,24 +261,6 @@ nav:
 
 ---
 
-### Feed (RSS/Atom) not working
-
-**Problem:** RSS feed at `/feed.xml` is empty or broken.
-
-**Solution:**
-
-1. Verify required `_config.yml` fields:
-   ```yaml
-   title: Your Site Title
-   description: Brief description
-   url: https://your-domain.com # MUST be absolute URL
-   ```
-2. Ensure `baseurl` is correct
-3. Check at least one blog post exists (with correct date)
-4. Rebuild and wait for GitHub Actions to complete
-
----
-
 ### Search not working
 
 **Problem:** Search box is empty or always returns nothing.
@@ -358,45 +278,6 @@ nav:
 ---
 
 ## Feature-Specific Issues
-
-### Comments (Giscus) not appearing
-
-**Problem:** You enabled Giscus in `_config.yml` but comments don't show.
-
-**Solution:**
-
-1. Verify you have a GitHub repository for discussions (usually your main repo)
-2. Check `_config.yml` has correct settings:
-   ```yaml
-   disqus_shortname: false # Make sure this is false
-   giscus:
-     repo: username/repo-name
-     repo_id: YOUR_REPO_ID
-     category_id: YOUR_CATEGORY_ID
-   ```
-3. Visit [Giscus.app](https://giscus.app) to get your IDs and verify setup
-4. Check the GitHub repo has Discussions enabled (Settings → Features)
-
----
-
-### Related posts broken
-
-**Problem:** Related posts feature crashes or shows errors.
-
-**Solution:**
-
-1. Related posts requires more gems. If you disabled it in `_config.yml`, that's fine:
-   ```yaml
-   related_blog_posts:
-     enabled: false
-   ```
-2. If you want to enable it, ensure `Gemfile` has all dependencies installed:
-   ```bash
-   bundle install
-   bundle exec jekyll build
-   ```
-
----
 
 ### Code formatting issues
 
