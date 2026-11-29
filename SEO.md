@@ -24,7 +24,7 @@ This guide helps you optimize your al-folio website for search engines so your p
     - [Heading Structure](#heading-structure)
     - [Image Optimization](#image-optimization)
     - [Internal Linking](#internal-linking)
-  - [Performance & Mobile](#performance--mobile)
+  - [Performance &amp; Mobile](#performance--mobile)
   - [SEO Checklist](#seo-checklist)
   - [Resources](#resources)
 
