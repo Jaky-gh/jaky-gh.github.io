@@ -12,7 +12,7 @@ Source for [jaky-gh.github.io](https://jaky-gh.github.io), a personal portfolio 
 - `_config.yml`: site settings and feature flags.
 - `assets/img/prof_pic.jpg`: profile image.
 
-Template demo posts, projects, news, books, courses, and their media have been removed. Add project entries under `_projects/` or blog posts under `_posts/` when needed. News and latest posts are disabled on the home page until personal content is added. External blog imports are empty.
+The site focuses on the About, Projects, Repositories, and CV pages. Add project entries under `_projects/` when needed. News, blog, books, and publication features have been removed.
 
 ## Local preview
 

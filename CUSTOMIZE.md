@@ -29,9 +29,7 @@ Here we will give you some tips on how to customize the website. One important t
   - [Modifying the user and repository information](#modifying-the-user-and-repository-information)
     - [Configuring external service URLs](#configuring-external-service-urls)
   - [Creating new pages](#creating-new-pages)
-  - [Creating new blog posts](#creating-new-blog-posts)
   - [Creating new projects](#creating-new-projects)
-  - [Adding some news](#adding-some-news)
   - [Adding Collections](#adding-collections)
     - [Creating a new collection](#creating-a-new-collection)
     - [Using frontmatter fields in your collection](#using-frontmatter-fields-in-your-collection)
@@ -40,59 +38,34 @@ Here we will give you some tips on how to customize the website. One important t
       - [Important course collection notes](#important-course-collection-notes)
       - [Required fields](#required-fields)
       - [Optional fields](#optional-fields)
-    - [Collections with categories and tags](#collections-with-categories-and-tags)
-    - [Creating custom metadata groups and archive pages](#creating-custom-metadata-groups-and-archive-pages)
-      - [Understanding Jekyll's special handling of fields](#understanding-jekylls-special-handling-of-fields)
-      - [Example: Adding a custom "adaptations" field](#example-adding-a-custom-adaptations-field)
-      - [Field naming best practices](#field-naming-best-practices)
-      - [Complete example: Book reviews with custom adaptations field](#complete-example-book-reviews-with-custom-adaptations-field)
-  - [Adding a new publication](#adding-a-new-publication)
-    - [Author annotation](#author-annotation)
-    - [Buttons (through custom bibtex keywords)](#buttons-through-custom-bibtex-keywords)
   - [Changing theme color](#changing-theme-color)
   - [Customizing layout and UI](#customizing-layout-and-ui)
   - [Adding social media information](#adding-social-media-information)
-  - [Adding a newsletter](#adding-a-newsletter)
   - [Configuring search features](#configuring-search-features)
   - [Social media previews](#social-media-previews)
     - [How to enable](#how-to-enable)
     - [Configuring preview images](#configuring-preview-images)
     - [Preview image best practices](#preview-image-best-practices)
-  - [Related posts](#related-posts)
-    - [How it works](#how-it-works)
-    - [Configuration](#configuration-1)
-    - [Disable related posts for a specific post](#disable-related-posts-for-a-specific-post)
-    - [Additional configuration in _config.yml](#additional-configuration-in-_configyml)
-  - [Managing publication display](#managing-publication-display)
   - [Adding a Google Calendar](#adding-a-google-calendar)
     - [Basic usage](#basic-usage)
     - [Enable the calendar script for your page](#enable-the-calendar-script-for-your-page)
     - [Optional: Customize the calendar style](#optional-customize-the-calendar-style)
   - [Updating third-party libraries](#updating-third-party-libraries)
   - [Removing content](#removing-content)
-    - [Removing the blog page](#removing-the-blog-page)
-    - [Removing the news section](#removing-the-news-section)
     - [Removing the projects page](#removing-the-projects-page)
-    - [Removing the publications page](#removing-the-publications-page)
     - [Removing the repositories page](#removing-the-repositories-page)
     - [You can also remove pages through commenting out front-matter blocks](#you-can-also-remove-pages-through-commenting-out-front-matter-blocks)
   - [Adding Token for Lighthouse Badger](#adding-token-for-lighthouse-badger)
     - [Personal Access Token (fine-grained) Permissions for Lighthouse Badger:](#personal-access-token-fine-grained-permissions-for-lighthouse-badger)
   - [Customizing fonts, spacing, and more](#customizing-fonts-spacing-and-more)
-  - [Scheduled Posts](#scheduled-posts)
-    - [Name Format](#name-format)
-    - [Important Notes](#important-notes)
   - [GDPR Cookie Consent Dialog](#gdpr-cookie-consent-dialog)
-    - [How it works](#how-it-works-1)
+    - [How it works](#how-it-works)
     - [When to use](#when-to-use)
     - [How to enable](#how-to-enable-1)
     - [Customizing the consent dialog](#customizing-the-consent-dialog)
     - [Supported analytics providers](#supported-analytics-providers)
     - [How it integrates with analytics](#how-it-integrates-with-analytics)
     - [For developers](#for-developers)
-  - [Setting up a Personal Access Token (PAT) for Google Scholar Citation Updates](#setting-up-a-personal-access-token-pat-for-google-scholar-citation-updates)
-    - [Why is a PAT required?](#why-is-a-pat-required)
-    - [How to set up the PAT](#how-to-set-up-the-pat)
 
 <!--te-->
 
@@ -105,32 +78,23 @@ The project is structured as follows, focusing on the main components that you w
 ├── 📂 assets/: contains the assets that are displayed in the website
 │   └── 📂 json/
     │   └── 📄 resume.json: CV in JSON format (https://jsonresume.org/)
-├── 📂 _bibliography/
-│   └── 📄 papers.bib: bibliography in BibTeX format
-├── 📂 _books/: contains the bookshelf pages
 ├── 📄 _config.yml: the configuration file of the template
 ├── 📂 _data/: contains some of the data used in the template
 │   ├── 📄 cv.yml: CV in YAML format, used when assets/json/resume.json is not found
 │   ├── 📄 repositories.yml: users and repositories info in YAML format
 │   └── 📄 socials.yml: your social media and contact info in YAML format
 ├── 📂 _includes/: contains code parts that are included in the main HTML file
-│   └── 📄 news.liquid: defines the news section layout in the about page
 ├── 📂 _layouts/: contains the layouts to choose from in the frontmatter of the Markdown files
-├── 📂 _news/: the news that will appear in the news section in the about page
 ├── 📂 _pages/: contains the pages of the website
 |   └── 📄 404.md: 404 page (page not found)
-├── 📂 _posts/: contains the blog posts
 ├── 📂 _projects/: contains the projects
 └── 📂 _sass/: contains the SASS files that define the style of the website
     ├── 📂 font-awesome/: contains the SCSS files for Font Awesome
-    ├── 📄 _blog.scss: blog post, tags, and pagination styles
     ├── 📄 _components.scss: reusable component styles (cards, profiles, CV, projects)
     ├── 📄 _cv.scss: style of the CV page
-    ├── 📄 _distill.scss: style of the Distill articles
     ├── 📄 _footer.scss: footer styles
     ├── 📄 _layout.scss: overall layout styles
     ├── 📄 _navbar.scss: navigation bar and dropdown menu styles
-    ├── 📄 _publications.scss: publication list and bibliography styles
     ├── 📄 _tabs.scss: tabbed content styles
     ├── 📄 _teachings.scss: course and teaching styles
     ├── 📄 _themes.scss: theme colors and icons
@@ -174,8 +138,7 @@ The customization agent can assist with tasks such as:
 
 - Changing basic site information (title, author name, contact details)
 - Updating your CV or resume
-- Adding and managing publications from BibTeX files
-- Creating blog posts, projects, and news items
+- Creating projects and pages
 - Customizing theme colors and styling
 - Managing social media links
 - Enabling or disabling features in `_config.yml`
@@ -194,9 +157,8 @@ To use the customization agent:
 For example, you can ask:
 
 - "How do I change my website's theme color to blue?"
-- "Help me add a new blog post about my research"
 - "Update my profile information with my new university email"
-- "How do I add a publication to my website?"
+- "How do I add a project to my website?"
 
 The agent is designed to be patient and helpful, explaining each step clearly so you understand what's being changed and why.
 
@@ -206,16 +168,15 @@ The agent is designed to be patient and helpful, explaining each step clearly so
 
 - **Review all changes** – Before applying any modifications, carefully read what the agent suggests and ensure it makes sense for your needs
 - **Test locally first** – Before pushing changes to GitHub, test them locally using Docker or native setup (see the [Installation instructions](INSTALL.md))
-- **Check syntax** – Make sure any YAML, Markdown, or BibTeX files have correct syntax. Incorrect syntax can break your website
+- **Check syntax** – Make sure any YAML or Markdown files have correct syntax. Incorrect syntax can break your website
 - **Verify configuration** – If the agent modifies `_config.yml` or other configuration files, check that the changes align with your intentions
 - **Preview on your site** – Run your site locally and navigate through it to ensure everything displays correctly and works as expected
 - **Don't blindly apply changes** – Understand what's being changed and why before committing to your repository
 
 **Example scenarios where verification is important:**
 
-- If the agent suggests a BibTeX entry, verify the syntax matches existing entries in your `_bibliography/papers.bib` file
 - If the agent modifies your `_config.yml`, check that indentation is correct (YAML is very sensitive to spacing)
-- If the agent creates a new blog post or page, verify the frontmatter (the metadata at the top) is correct
+- If the agent creates a new page, verify the frontmatter (the metadata at the top) is correct
 - If the agent suggests changes to theme colors or styling, preview your site locally to ensure the changes look as intended
 
 > **Note:** The customization agent requires GitHub Copilot to be enabled. For more information about GitHub Copilot and its features, see the [GitHub Copilot documentation](https://docs.github.com/en/copilot).
@@ -246,7 +207,7 @@ These tools are best used for:
 - Understanding the architecture and how different parts of the codebase work together
 - Finding where specific functionality is implemented
 - Learning about the Jekyll template structure and Liquid syntax used in the theme
-- Exploring how specific features are implemented (e.g., how publications are rendered, how search works, etc.)
+- Exploring how specific features are implemented (e.g., how project cards are rendered, how search works, etc.)
 
 **Access these tools:**
 
@@ -259,39 +220,33 @@ Understanding al-folio's technology stack will help you better customize and ext
 
 ### Frontend
 
-- **Markdown**: Content is written in Markdown format for pages, blog posts, and collections. This makes it easy to create and maintain content without worrying about HTML.
+- **Markdown**: Content is written in Markdown format for pages and collections. This makes it easy to create and maintain content without worrying about HTML.
 - **Liquid templating**: [Liquid](https://shopify.github.io/liquid/) is used for dynamic template generation. Liquid templates are used in the `_layouts/` and `_includes/` directories to define how your content should be displayed.
 - **HTML & CSS**: The theme uses semantic HTML5 and modern CSS for styling and layout.
 - **SCSS**: Stylesheets are written in [SCSS (Sass)](https://sass-lang.com/), a CSS preprocessor that provides variables, mixins, and functions for more maintainable styling. SCSS files are located in `_sass/` and compiled to CSS during the build process.
 - **Bootstrap**: [Bootstrap 4.6](https://getbootstrap.com/docs/4.6/) is used for responsive grid layout and base styling components.
 - **JavaScript**: Minimal JavaScript is used for interactive features like the dark mode toggle, search functionality, and dynamic content rendering.
-- **MathJax**: For rendering mathematical equations in LaTeX format on your pages and blog posts.
+- **MathJax**: For rendering mathematical equations in LaTeX format on your pages.
 - **Mermaid**: For creating diagrams (flowcharts, sequence diagrams, etc.) directly in Markdown.
-- **Font Awesome, Academicons, and Scholar Icons**: Icon libraries used throughout the theme for visual elements.
+- **Font Awesome and Academicons**: Icon libraries used throughout the theme for visual elements.
 
 ### Backend
 
 - **Jekyll 4.x**: [Jekyll](https://jekyllrb.com/) is a static site generator written in Ruby that transforms your Markdown files and templates into a static website. Jekyll is used to:
   - Convert Markdown files to HTML
   - Process Liquid templates
-  - Manage collections (posts, projects, news, books, etc.)
-  - Generate archives and pagination
+  - Manage project and teaching collections
   - Minify CSS and JavaScript
 
 - **Ruby Gems** (Jekyll plugins): The project uses several Ruby plugins to extend Jekyll's functionality:
-  - `classifier-reborn`: Used for categorizing and finding related blog posts
-  - `jekyll-archives-v2`: Creates archive pages for posts and collections organized by category, tag, or date
-  - `jekyll-feed`: Generates an Atom (RSS-like) feed for your content
   - `jekyll-jupyter-notebook`: Integrates Jupyter notebooks into your site
   - `jekyll-minifier`: Minifies HTML, CSS, and JavaScript for better performance
-  - `jekyll-paginate-v2`: Handles pagination for blog posts and archives
-  - `jekyll-scholar`: Manages bibliography files (BibTeX) and generates publication pages with citations
   - `jekyll-tabs`: Adds tabbed content support
   - `jekyll-toc`: Automatically generates table of contents for pages with headers
   - `jemoji`: Converts emoji shortcodes to emoji images
-  - Other utilities: `jekyll-link-attributes`, `jekyll-imagemagick`, `jekyll-twitter-plugin`, `jekyll-get-json`, and more
+  - Other utilities: `jekyll-link-attributes`, `jekyll-imagemagick`, `jekyll-get-json`, and more
 
-- **Python**: Used for utility scripts like citation updates via Google Scholar (located in `bin/`)
+- **Python**: Used for CV PDF generation through RenderCV
 
 ### Build and Deployment
 
@@ -301,7 +256,6 @@ Understanding al-folio's technology stack will help you better customize and ext
   - **Code formatting**: Ensures code follows the Prettier code style
   - **Accessibility testing**: Checks for accessibility issues using Axe
   - **Lighthouse**: Measures site performance and best practices
-  - **Citation updates**: Automatically fetches citation counts from Google Scholar
 
 - **GitHub Pages**: Free hosting for your static website built by Jekyll
 - **Docker**: Optional containerization for local development (provides a consistent environment across different machines)
@@ -314,9 +268,8 @@ Understanding how these technologies work together will help you customize al-fo
 1. **Content Creation**: Write content in Markdown
 2. **Template Processing**: Jekyll processes Markdown through Liquid templates
 3. **Styling**: SCSS files are compiled to CSS, with Bootstrap providing the responsive layout framework
-4. **Bibliography**: BibTeX files are processed by jekyll-scholar to generate publication pages
-5. **Static Site Generation**: Jekyll builds all files into static HTML
-6. **Deployment**: GitHub Actions automatically deploys the built site to GitHub Pages
+4. **Static Site Generation**: Jekyll builds all files into static HTML
+5. **Deployment**: GitHub Actions automatically deploys the built site to GitHub Pages
 
 ## Modifying the CV information
 
@@ -411,25 +364,13 @@ Once deployed, update the URLs above to point to your custom deployment.
 
 You can create new pages by adding new Markdown files in the [\_pages](_pages/) directory. The easiest way to do this is to copy an existing page and modify it. You can choose the layout of the page by changing the [layout](https://jekyllrb.com/docs/layouts/) attribute in the [frontmatter](https://jekyllrb.com/docs/front-matter/) of the Markdown file, and also the path to access it by changing the [permalink](https://jekyllrb.com/docs/permalinks/) attribute. You can also add new layouts in the [\_layouts](_layouts/) directory if you feel the need for it.
 
-## Creating new blog posts
-
-To create a new blog post, you can add a new Markdown file in the [\_posts](_posts/) directory, which is the [default location for posts in Jekyll](https://jekyllrb.com/docs/posts/). The [name of the file must follow](https://jekyllrb.com/docs/posts/#creating-posts) the format `YYYY-MM-DD-title.md`. The easiest way to do this is to copy an existing blog post and modify it. Note that some blog posts have optional fields in the [frontmatter](https://jekyllrb.com/docs/front-matter/) that are used to enable specific behaviors or functions.
-
-If you want to create blog posts that are not ready to be published, but you want to track it with git, you can create a [\_drafts](https://jekyllrb.com/docs/posts/#drafts) directory and store them there.
-
-Note that `posts` is also a collection, but it is a default collection created automatically by Jekyll. To access the posts, you can use the `site.posts` variable in your templates.
-
 ## Creating new projects
 
-You can create new projects by adding new Markdown files in the [\_projects](_projects/) directory. The easiest way to do this is to copy an existing project and modify it.
-
-## Adding some news
-
-You can add news in the about page by adding new Markdown files in the [\_news](_news/) directory. There are currently two types of news: inline news and news with a link. News with a link take you to a new page while inline news are displayed directly in the about page. The easiest way to create yours is to copy an existing news and modify it.
+Create project entries as Markdown files under `_projects/`. Add frontmatter with `layout: page`, `title`, `description`, and `importance`; optionally add `img` for a thumbnail. See the [content instructions](.github/instructions/markdown-content.instructions.md) for an example.
 
 ## Adding Collections
 
-This Jekyll theme implements [collections](https://jekyllrb.com/docs/collections/) to let you break up your work into categories. The theme comes with three default collections: `news`, `projects`, and `books`. Items from the `news` collection are automatically displayed on the home page, while items from the `projects` collection are displayed on a responsive grid on the projects page, and items from the `books` collection are displayed on its own `bookshelf` page inside `submenus`.
+This site uses [collections](https://jekyllrb.com/docs/collections/) for projects and teaching pages. Project entries appear on the projects page.
 
 You can easily create your own collections for any type of content—teaching materials, courses, apps, short stories, or whatever suits your needs.
 
@@ -443,10 +384,6 @@ To create a new collection, follow these steps. We will create a `courses` colle
 
    ```yaml
    collections:
-     news:
-       defaults:
-         layout: post
-       output: true
      projects:
        output: true
      courses:
@@ -471,7 +408,7 @@ To create a new collection, follow these steps. We will create a `courses` colle
 
 3. **Create a landing page for your collection**
 
-   Add a Markdown file in `_pages/` (e.g., `courses.md`) that will serve as the main page for your collection. You can use [\_pages/projects.md](_pages/projects.md) or [\_pages/books.md](_pages/books.md) as a template and adapt it for your needs.
+   Add a Markdown file in `_pages/` (e.g., `courses.md`) that will serve as the main page for your collection. You can use [\_pages/projects.md](_pages/projects.md) as a template and adapt it for your needs.
 
    In your landing page, access your collection using the `site.COLLECTION_NAME` variable:
 
@@ -586,218 +523,6 @@ Additional course content, information, or resources can be added here as markdo
 - `time` — The course meeting time
 - `schedule` — A list of course sessions with details
 
-### Collections with categories and tags
-
-If you want to add category and tag support (like the blog posts have), you need to configure the `jekyll-archives` section in [\_config.yml](_config.yml). See how this is done with the `books` collection for reference. For more details, check the [jekyll-archives-v2 documentation](https://george-gca.github.io/jekyll-archives-v2/).
-
-### Creating custom metadata groups and archive pages
-
-Beyond the built-in `categories` and `tags` fields, you can create custom metadata fields for your collections to organize content in new ways. For example, if you have a book review collection, you might want to organize books by their **adaptations** (movies, TV shows, video games, etc.).
-
-#### Understanding Jekyll's special handling of fields
-
-Jekyll has **special built-in support** for only two fields:
-
-- **`categories`** – Automatically splits space-separated values into arrays
-- **`tags`** – Automatically splits space-separated values into arrays
-
-Custom fields (any field name you create) remain as **strings** and require explicit handling in your Liquid templates.
-
-#### Example: Adding a custom "adaptations" field
-
-1. **Add the field to your collection frontmatter**
-
-   In your collection item (e.g., `_books/the_godfather.md`):
-
-   ```yaml
-   ---
-   layout: book-review
-   title: The Godfather
-   author: Mario Puzo
-   categories: classics crime historical-fiction
-   adaptations: movie TV-series video-game novel-adaptation
-   ---
-   ```
-
-2. **Handle the custom field in your layout template**
-
-   In your layout file (e.g., `_layouts/book-review.liquid`), custom fields must be **split** into arrays before you can loop over them:
-
-   ```liquid
-   {% if page.adaptations %}
-     {% assign page_adaptations = page.adaptations | split: ' ' %}
-     {% for adaptation in page_adaptations %}
-       <a href="{{ adaptation | slugify | prepend: '/books/adaptation/' | relative_url }}">
-         <i class="fa-solid fa-film fa-sm"></i> {{ adaptation }}
-       </a>
-     {% endfor %}
-   {% endif %}
-   ```
-
-   **Why the `split: ' '` filter?** Because `adaptations` is a custom field, Jekyll doesn't automatically convert it to an array like it does for `categories` and `tags`. The `split: ' '` filter breaks the space-separated string into individual items.
-
-3. **Enable archive pages for your custom field**
-
-   Add your custom field to the `jekyll-archives` configuration in [\_config.yml](_config.yml):
-
-   ```yaml
-   jekyll-archives:
-     posts:
-       enabled:
-         - year
-         - tags
-         - categories
-     books:
-       enabled:
-         - year
-         - tags
-         - categories
-         - adaptations # Add your custom field here
-       permalinks:
-         year: "/:collection/:year/"
-         tags: "/:collection/:type/:name/"
-         categories: "/:collection/:type/:name/"
-         adaptations: "/:collection/:type/:name/" # Add permalink pattern here
-   ```
-
-4. **Test your archive pages**
-
-   After configuration, rebuild your site:
-
-   ```bash
-   docker compose down
-   docker compose up
-   ```
-
-   Your archive pages will be generated at:
-   - `/books/adaptations/movie/`
-   - `/books/adaptations/tv-series/` (slugified from `TV-series`)
-   - `/books/adaptations/video-game/` (slugified from `video-game`)
-
-   Each page will automatically display all items with that adaptation value.
-
-#### Field naming best practices
-
-- Use **lowercase** words separated by **hyphens** for multi-word values: `live-action`, `video-game`, `TV-series`
-- Choose **meaningful names** that describe the grouping: `genres`, `adaptations`, `media-types`, `settings`, etc.
-- Keep field values **short and consistent** across all items in your collection
-- Document custom fields in a README or comments for other contributors to understand
-
-#### Complete example: Book reviews with custom adaptations field
-
-**File: `_books/the_godfather.md`**
-
-```yaml
----
-layout: book-review
-title: The Godfather
-author: Mario Puzo
-categories: classics crime historical-fiction
-tags: top-100
-adaptations: movie TV-series video-game
----
-```
-
-**File: `_layouts/book-review.liquid` (partial)**
-
-```liquid
-{% if page.adaptations %}
-  <div class="adaptations">
-    <strong>Adaptations:</strong>
-    {% assign page_adaptations = page.adaptations | split: ' ' %}
-    {% for adaptation in page_adaptations %}
-      <a href="{{ adaptation | slugify | prepend: '/books/adaptation/' | relative_url }}">
-        {{ adaptation }}
-      </a>
-      {% unless forloop.last %},{% endunless %}
-    {% endfor %}
-  </div>
-{% endif %}
-```
-
-**File: `_config.yml` (jekyll-archives section)**
-
-```yaml
-jekyll-archives:
-  books:
-    enabled:
-      - year
-      - categories
-      - tags
-      - adaptations
-    permalinks:
-      year: "/:collection/:year/"
-      categories: "/:collection/:type/:name/"
-      tags: "/:collection/:type/:name/"
-      adaptations: "/:collection/:type/:name/"
-```
-
-After rebuilding, users can browse books by adaptation at `/books/adaptations/movie/`, etc.
-
-## Adding a new publication
-
-To add publications create a new entry in the [\_bibliography/papers.bib](_bibliography/papers.bib) file. You can find the BibTeX entry of a publication in Google Scholar by clicking on the quotation marks below the publication title, then clicking on "BibTeX", or also in the conference page itself. By default, the publications will be sorted by year and the most recent will be displayed first. You can change this behavior and more in the `Jekyll Scholar` section in [\_config.yml](_config.yml) file.
-
-You can add extra information to a publication, like a PDF file in the `assets/pdfs/` directory and add the path to the PDF file in the BibTeX entry with the `pdf` field. Some of the supported fields are: `abstract`, `altmetric`, `annotation`, `arxiv`, `bibtex_show`, `blog`, `code`, `dimensions`, `doi`, `eprint`, `hal`, `html`, `isbn`, `pdf`, `pmid`, `poster`, `slides`, `supp`, `video`, and `website`.
-
-### Author annotation
-
-In publications, the author entry for yourself is identified by string array `scholar:last_name` and string array `scholar:first_name` in [\_config.yml](_config.yml). For example, if you have the following entry in your [\_config.yml](_config.yml):
-
-```yaml
-scholar:
-  last_name: [Einstein]
-  first_name: [Albert, A.]
-```
-
-If the entry matches one form of the last names and the first names, it will be underlined. Keep meta-information about your co-authors in [\_data/coauthors.yml](_data/coauthors.yml) and Jekyll will insert links to their webpages automatically. The co-author data format is as follows, with the last names lower cased and without accents as the key:
-
-```yaml
-"adams":
-  - firstname: ["Edwin", "E.", "E. P.", "Edwin Plimpton"]
-    url: https://en.wikipedia.org/wiki/Edwin_Plimpton_Adams
-
-"podolsky":
-  - firstname: ["Boris", "B.", "B. Y.", "Boris Yakovlevich"]
-    url: https://en.wikipedia.org/wiki/Boris_Podolsky
-
-"rosen":
-  - firstname: ["Nathan", "N."]
-    url: https://en.wikipedia.org/wiki/Nathan_Rosen
-
-"bach":
-  - firstname: ["Johann Sebastian", "J. S."]
-    url: https://en.wikipedia.org/wiki/Johann_Sebastian_Bach
-
-  - firstname: ["Carl Philipp Emanuel", "C. P. E."]
-    url: https://en.wikipedia.org/wiki/Carl_Philipp_Emanuel_Bach
-```
-
-If the entry matches one of the combinations of the last names and the first names, it will be highlighted and linked to the url provided. Note that the keys **MUST BE** lower cased and **MUST NOT** contain accents. This is because the keys are used to match the last names in the BibTeX entries, considering possible variations (see [related discussion](https://github.com/alshedivat/al-folio/discussions/2213)).
-
-### Buttons (through custom bibtex keywords)
-
-There are several custom bibtex keywords that you can use to affect how the entries are displayed on the webpage:
-
-- `abbr`: Adds an abbreviation to the left of the entry. You can add links to these by creating a venue.yaml-file in the \_data folder and adding entries that match.
-- `abstract`: Adds an "Abs" button that expands a hidden text field when clicked to show the abstract text
-- `altmetric`: Adds an [Altmetric](https://www.altmetric.com/) badge (Note: if DOI is provided just use `true`, otherwise only add the altmetric identifier here - the link is generated automatically)
-- `annotation`: Adds a popover info message to the end of the author list that can potentially be used to clarify superscripts. HTML is allowed.
-- `arxiv`: Adds a link to the Arxiv website (Note: only add the arxiv identifier here - the link is generated automatically)
-- `bibtex_show`: Adds a "Bib" button that expands a hidden text field with the full bibliography entry
-- `blog`: Adds a "Blog" button redirecting to the specified link
-- `code`: Adds a "Code" button redirecting to the specified link
-- `dimensions`: Adds a [Dimensions](https://www.dimensions.ai/) badge (Note: if DOI or PMID is provided just use `true`, otherwise only add the Dimensions' identifier here - the link is generated automatically)
-- `hal`: Adds a link to the HAL website (Note: only add the hal identifier (hal-xxx or tel-xxx) here - the link is generated automatically)
-- `html`: Inserts an "HTML" button redirecting to the user-specified link
-- `pdf`: Adds a "PDF" button redirecting to a specified file (if a full link is not specified, the file will be assumed to be placed in the /assets/pdf/ directory)
-- `poster`: Adds a "Poster" button redirecting to a specified file (if a full link is not specified, the file will be assumed to be placed in the /assets/pdf/ directory)
-- `slides`: Adds a "Slides" button redirecting to a specified file (if a full link is not specified, the file will be assumed to be placed in the /assets/pdf/ directory)
-- `supp`: Adds a "Supp" button to a specified file (if a full link is not specified, the file will be assumed to be placed in the /assets/pdf/ directory)
-- `website`: Adds a "Website" button redirecting to the specified link
-
-You can implement your own buttons by editing the [\_layouts/bib.liquid](_layouts/bib.liquid) file.
-
 ## Changing theme color
 
 A variety of beautiful theme colors have been selected for you to choose from. The default is purple, but you can quickly change it by editing the `--global-theme-color` variable in the [\_sass/\_themes.scss](_sass/_themes.scss) file. Other color variables are listed there as well. The stock theme color options available can be found at [\_sass/\_variables.scss](_sass/_variables.scss). You can also add your own colors to this file assigning each a name for ease of use across the template.
@@ -829,7 +554,6 @@ The template supports icons from:
 
 - [Academicons](https://jpswalsh.github.io/academicons/)
 - [Font Awesome](https://fontawesome.com/)
-- [Scholar Icons](https://louisfacun.github.io/scholar-icons/)
 
 Social media links will appear at the bottom of the `About` page and in the search results by default. You can customize this behavior in [`_config.yml`](_config.yml):
 
@@ -838,25 +562,15 @@ Social media links will appear at the bottom of the `About` page and in the sear
 
 For more details, see the [`jekyll-socials` documentation](https://github.com/george-gca/jekyll-socials).
 
-## Adding a newsletter
-
-You can add a newsletter subscription form by adding the specified information at the `newsletter` section in the [\_config.yml](_config.yml) file. To set up a newsletter, you can use a service like [Loops.so](https://loops.so/), which is the current supported solution. Once you have set up your newsletter, you can add the form [endpoint](https://loops.so/docs/forms/custom-form) to the `endpoint` field in the `newsletter` section of the [\_config.yml](_config.yml) file.
-
-Depending on your specified footer behavior, the sign up form either will appear at the bottom of the `About` page and at the bottom of blogposts if `related_posts` are enabled, or in the footer at the bottom of each page.
-
 ## Configuring search features
 
 The theme includes a powerful search functionality that can be customized in [\_config.yml](_config.yml):
 
 ```yaml
-bib_search: true
-posts_in_search: true
 search_enabled: true
 socials_in_search: true
 ```
 
-- `bib_search`: Enables search within your publications/bibliography. When enabled, a search box appears on the publications page, allowing visitors to filter publications by title, author, venue, or year.
-- `posts_in_search`: Includes blog posts in the search index. Users can search for posts by title, content, or tags.
 - `search_enabled`: Enables the site-wide search feature. When enabled, a search box appears in the navigation bar, allowing users to search across your site content.
 - `socials_in_search`: Includes your social media links and contact information in search results. This makes it easier for visitors to find ways to connect with you.
 
@@ -921,97 +635,6 @@ og_image: /assets/img/custom-preview-image.png
 When a page is shared on social media, the platform will display your configured image along with the page title, description (from your site title or page description), and URL.
 
 ---
-
-## Related posts
-
-The theme can automatically display related posts at the bottom of each blog post. These are selected by finding the most recent posts that share common tags with the current post.
-
-### How it works
-
-- By default, the most recent posts that share at least one tag with the current post are displayed
-- You can customize how many posts are shown and how many tags must match
-- You can disable related posts for individual posts or across your entire site
-
-### Configuration
-
-To customize related posts behavior, edit the `related_blog_posts` section in `_config.yml`:
-
-```yaml
-related_blog_posts:
-  enabled: true
-  max_related: 5
-```
-
-- `enabled`: Set to `true` (default) to show related posts, or `false` to disable them site-wide
-- `max_related`: Maximum number of related posts to display (default: 5)
-
-The theme also uses tags to find related content. Make sure your blog posts include relevant tags in their frontmatter:
-
-```yaml
----
-layout: post
-title: My Blog Post
-tags: machine-learning python
----
-```
-
-### Disable related posts for a specific post
-
-To hide related posts on an individual blog post, add this to the post's frontmatter:
-
-```yaml
----
-layout: post
-title: My Blog Post
-related_posts: false
----
-```
-
-### Additional configuration in \_config.yml
-
-You can also customize related posts behavior with these settings:
-
-```yaml
-related_blog_posts:
-  enabled: true
-  max_related: 5
-```
-
-These settings control:
-
-- Which posts are considered "related" (based on shared tags)
-- How many related posts to display
-- The algorithm used to calculate post similarity (uses the `classifier-reborn` gem)
-
----
-
-## Managing publication display
-
-The theme offers several options for customizing how publications are displayed:
-
-```yaml
-enable_publication_thumbnails: true
-max_author_limit: 3
-more_authors_animation_delay: 10
-```
-
-- `enable_publication_thumbnails`: When `true`, displays preview images for publications (if specified in the BibTeX entry with the `preview` field). Set to `false` to disable thumbnails for all publications.
-- `max_author_limit`: Sets the maximum number of authors shown initially for each publication. If a publication has more authors, they are hidden behind a "more authors" link. Leave blank to always show all authors.
-- `more_authors_animation_delay`: Controls the animation speed (in milliseconds) when revealing additional authors. A smaller value means faster animation.
-
-To add a thumbnail to a publication, include a `preview` field in your BibTeX entry:
-
-```bibtex
-@article{example2024,
-  title={Example Paper},
-  author={Author, First and Author, Second},
-  journal={Example Journal},
-  year={2024},
-  preview={example_preview.png}
-}
-```
-
-Place the image file in `assets/img/publication_preview/`.
 
 ## Adding a Google Calendar
 
@@ -1098,42 +721,10 @@ Since this template has a lot of content, you may want to remove some of it. The
 
 ```yml
 exclude:
-  - _news/announcement_*.md
-  - _pages/blog.md
-  - _posts/
-  - _projects/?_project.md
-  - assets/jupyter/blog.ipynb
+  - _pages/custom.md
 ```
 
 Here is a list of the main components that you may want to delete, and how to do it. Don't forget if you delete a page to update the `nav_order` of the remaining pages.
-
-### Removing the blog page
-
-To remove the blog, you have to:
-
-- delete [\_posts](_posts/) directory
-- delete blog page [\_pages/blog.md](_pages/blog.md)
-- remove reference to blog page in our [\_pages/dropdown.md](_pages/dropdown.md)
-- remove the `latest_posts` part in [\_pages/about.md](_pages/about.md)
-- remove the `Blog` section in the [\_config.yml](_config.yml) file and the related parts, like the `jekyll-archives`
-
-You can also:
-
-- delete [\_includes/latest_posts.liquid](_includes/latest_posts.liquid)
-- delete [\_includes/related_posts.liquid](_includes/related_posts.liquid)
-- delete [\_layouts/archive.liquid](_layouts/archive.liquid) (unless you have a custom collection that uses it)
-- delete [\_plugins/external-posts.rb](_plugins/external-posts.rb)
-- remove the `jekyll-archives-v2` gem from the [Gemfile](Gemfile) and the `plugins` section in [\_config.yml](_config.yml) (unless you have a custom collection that uses it)
-- remove the `classifier-reborn` gem from the [Gemfile](Gemfile)
-
-### Removing the news section
-
-To remove the news section, you can:
-
-- delete the [\_news](_news/) directory
-- delete the file [\_includes/news.liquid](_includes/news.liquid) and the references to it in the [\_pages/about.md](_pages/about.md)
-- remove the `announcements` part in [\_pages/about.md](_pages/about.md)
-- remove the news part in the `Collections` section in the [\_config.yml](_config.yml) file
 
 ### Removing the projects page
 
@@ -1149,26 +740,6 @@ You can also:
 - delete [\_includes/projects_horizontal.liquid](_includes/projects_horizontal.liquid)
 - delete [\_includes/projects.liquid](_includes/projects.liquid)
 
-### Removing the publications page
-
-To remove the publications, you can:
-
-- delete the [\_bibliography](_bibliography/) directory
-- delete the publications page [\_pages/publications.md](_pages/publications.md)
-- remove reference to publications page in our [\_pages/dropdown.md](_pages/dropdown.md)
-- remove `Jekyll Scholar` section in the [\_config.yml](_config.yml) file
-
-You can also:
-
-- delete the [\_layouts/bib.liquid](_layouts/bib.liquid) file
-- delete [\_includes/bib_search.liquid](_includes/bib_search.liquid)
-- delete [\_includes/citation.liquid](_includes/citation.liquid)
-- delete [\_includes/selected_papers.liquid](_includes/selected_papers.liquid)
-- delete [\_plugins/google-scholar-citations.rb](_plugins/google-scholar-citations.rb)
-- delete [\_plugins/hide-custom-bibtex.rb](_plugins/hide-custom-bibtex.rb)
-- delete [\_plugins/inspirehep-citations.rb](_plugins/inspirehep-citations.rb)
-- remove the `jekyll-scholar` gem from the [Gemfile](Gemfile) and the `plugins` section in [\_config.yml](_config.yml)
-
 ### Removing the repositories page
 
 To remove the repositories, you can:
@@ -1180,22 +751,15 @@ To remove the repositories, you can:
 
 For `.md` files in [\_pages](_pages/) directory, if you do not want to completely edit or delete them but save for later use, you can temporarily disable these variables. But be aware that Jekyll only recognizes front matter when it appears as uncommented. The layout, permalink, and other front-matter behavior are disabled for that file.
 
-For example, books.md do:
+For example, a custom page can be disabled as follows:
 
 ```md
 <!-- ---
-layout: book-shelf
-title: bookshelf
-permalink: /books/
+layout: page
+title: Custom Page
+permalink: /custom/
 nav: true
-collection: books
 --- -->
-
-> What an astonishing thing a book is. It's a flat object made from a tree with flexible parts on which are imprinted lots of funny dark squiggles. But one glance at it and you're inside the mind of another person, maybe somebody dead for thousands of years. Across the millennia, an author is speaking clearly and silently inside your head, directly to you. Writing is perhaps the greatest of human inventions, binding together people who never knew each other, citizens of distant epochs. Books break the shackles of time. A book is proof that humans are capable of working magic.
->
-> -- Carl Sagan, Cosmos, Part 11: The Persistence of Memory (1980)
-
-## Books that I am reading, have read, or will read
 ```
 
 ## Adding Token for Lighthouse Badger
@@ -1218,41 +782,11 @@ The `_sass/` directory contains specialized SCSS files organized by feature and 
 - **Typography:** Edit `_typography.scss` to change fonts, heading styles, links, tables, and blockquotes.
 - **Navigation:** Edit `_navbar.scss` to customize the navigation bar and dropdown menus.
 - **Colors and themes:** Edit `_themes.scss` to change theme colors and `_variables.scss` for global variables.
-- **Blog styles:** Edit `_blog.scss` to customize blog post listings, tags, and pagination.
-- **Publications:** Edit `_publications.scss` to modify bibliography and publication display styles.
 - **Components:** Edit `_components.scss` to customize reusable components like cards, profiles, and projects.
 - **Code and utilities:** Edit `_utilities.scss` for code highlighting, forms, modals, and animations.
 - **Layout:** Edit `_layout.scss` for overall page layout styles.
 
 The easiest way to preview changes in advance is by using [Chrome dev tools](https://developer.chrome.com/docs/devtools/css) or [Firefox dev tools](https://firefox-source-docs.mozilla.org/devtools-user/). Inspect elements to see which styles apply and experiment with changes before editing the SCSS files. For more information on how to use these tools, check [Chrome](https://developer.chrome.com/docs/devtools/css) and [Firefox](https://firefox-source-docs.mozilla.org/devtools-user/page_inspector/how_to/examine_and_edit_css/index.html) how-tos, and [this tutorial](https://www.youtube.com/watch?v=l0sgiwJyEu4).
-
-## Scheduled Posts
-
-`al-folio` contains a workflow which automatically publishes all posts scheduled at a specific day, at the end of the day (23:30). By default the action is disabled, and to enable it you need to go to `.github/workflows/` and find the file called `schedule-posts.txt`. This is the workflow file. For GitHub to recognize it as one (or to enable the action), you need to rename it to `schedule-posts.yml`.
-
-In order to use this you need to save all of your "Completed" blog posts which are scheduled to be uploaded on a specific date, in a folder named `_scheduled/` in the root directory.
-
-> Incomplete posts should be saved in `_drafts/`
-
-### Name Format
-
-In this folder you need to store your file in the same format as you would in `_posts/`
-
-> Example file name: `2024-08-26-This file will be uploaded on 26 August.md`
-
-### Important Notes
-
-- The scheduler uploads posts everyday at 🕛 23:30 UTC
-- It will only upload posts at 23:30 UTC of their respective scheduled days, It's not uploaded in 23:59 in case there are a lot of files as the scheduler must finish before 00:00
-- It will only upload files which follow the pattern `yyyy-mm-dd-title.md`
-  - This means that only markdown files will be posted
-  - It means that any markdown which do not follow this pattern will not be posted
-- The scheduler works by moving posts from the `_scheduled/` directory to `_posts/`, it will not post to folders like `_projects/` or `_news/`
-- The date in the name of the file is the day that file will be uploaded on
-  - `2024-08-27-file1.md` will not be posted before or after 27-August-2024 (Scheduler only works for posts scheduled on the present day)
-  - `2025-08-27-file2.md` will be posted exactly on 27-August-2025
-  - `File3.md` will not be posted at all
-  - `2026-02-31-file4.md` is supposed to be posted on 31-February-2026, but there is no 31st in February hence this file will never be posted either
 
 ## GDPR Cookie Consent Dialog
 
@@ -1358,45 +892,3 @@ window.CookieConsent.onChange(function (consentData) {
 For more API details, see [Vanilla Cookie Consent documentation](https://cookieconsent.orestbida.com/).
 
 ---
-
-## Setting up a Personal Access Token (PAT) for Google Scholar Citation Updates
-
-> [!TIP]
-> After setting up al-folio you may want to run `python3 bin/update_citations.py` to fill the `_data/citations.yml` file with your Google Scholar citation counts.
-
-This project includes an automated workflow to update the citation counts for your publications using Google Scholar.
-The workflow commits changes to `_data/citations.yml` directly to the `main` branch.
-By default, the `GITHUB_TOKEN` will be used to commit the changes.
-However, this token does not have permission to trigger subsequent workflows, such as the site rebuild workflow.
-In order to deploy the changes from `main`, you can manually trigger the `deploy` workflow.
-
-> [!TIP]
-> To ensure that these commits can trigger further GitHub Actions workflows (such as site rebuilds), you can use a Personal Access Token (PAT) instead of the default GitHub Actions token.
-> If you have set up a PAT, citation updates will trigger further workflows (such as site rebuilds) after committing changes. In order to run the action with a PAT, you need to uncomment the following lines from the workflow file (`update-citations.yml`):
->
-> ```yaml
-> with:
->   token: ${{ secrets.PAT }}
-> ```
-
-### Why is a PAT required?
-
-GitHub restricts the default `GITHUB_TOKEN` from triggering other workflows when a commit is made from within a workflow. Using a PAT overcomes this limitation and allows for full automation.
-
-### How to set up the PAT
-
-1. **Create a Personal Access Token**
-   - Go to [GitHub Settings > Developer settings > Personal access tokens](https://github.com/settings/tokens).
-   - Click "Generate new token" (classic or fine-grained).
-   - Grant at least the following permissions:
-     - `repo` (for classic tokens if repo is private), `public_repo` (for classic tokens if repo is public) or `contents: read/write` (for fine-grained tokens)
-   - Save the token somewhere safe.
-
-2. **Add the PAT as a repository secret**
-   - Go to your repository on GitHub.
-   - Navigate to `Settings` > `Secrets and variables` > `Actions` > `New repository secret`.
-   - Name the secret `PAT` (must match the name used in the workflow).
-   - Paste your PAT and save.
-
-3. **Workflow usage**
-   The workflow `.github/workflows/update-citations.yml` uses this PAT to commit updates to `_data/citations.yml`.

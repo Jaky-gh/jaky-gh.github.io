@@ -4,7 +4,7 @@ permalink: /assets/js/search-data.js
 // get the ninja-keys element
 const ninja = document.querySelector('ninja-keys');
 
-// add the home and posts menu items
+// add navigation, projects, teaching, and social links
 ninja.data = [
   {%- for page in site.pages -%}
     {%- if page.permalink == '/' -%}{%- assign about_title = page.title | strip -%}{%- endif -%}
@@ -25,7 +25,7 @@ ninja.data = [
           {%- unless child.title == 'divider' -%}
             {
               {%- assign title = child.title | escape | strip -%}
-              {%- if child.permalink contains "/blog/" -%}{%- assign url = "/blog/" -%} {%- else -%}{%- assign url = child.permalink -%}{%- endif -%}
+              {%- assign url = child.permalink -%}
               id: "dropdown-{{ title | slugify }}",
               title: "{{ title | truncatewords: 13 }}",
               description: "{{ child.description | strip_html | strip_newlines | escape | strip }}",
@@ -40,7 +40,7 @@ ninja.data = [
       {%- else -%}
         {
           {%- assign title = p.title | escape | strip -%}
-          {%- if p.permalink contains "/blog/" -%}{%- assign url = "/blog/" -%} {%- else -%}{%- assign url = p.url -%}{%- endif -%}
+          {%- assign url = p.url -%}
           id: "nav-{{ title | slugify }}",
           title: "{{ title | truncatewords: 13 }}",
           description: "{{ p.description | strip_html | strip_newlines | escape | strip }}",
@@ -52,69 +52,24 @@ ninja.data = [
       {%- endif -%}
     {%- endif -%}
   {%- endfor -%}
-  {%- if site.posts_in_search -%}
-    {%- for post in site.posts -%}
+  {%- assign searchable_collections = "projects,teachings" | split: "," -%}
+  {%- for collection_name in searchable_collections -%}
+    {%- for item in site[collection_name] -%}
       {
-        {%- assign title = post.title | escape | strip -%}
-        id: "post-{{ title | slugify }}",
-        {% if post.redirect == blank %}
-          title: "{{ title | truncatewords: 13 }}",
-        {% elsif post.redirect contains '://' %}
-          title: '{{ title | truncatewords: 13 }} <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-        {% else %}
-          title: "{{ title | truncatewords: 13 }}",
-        {% endif %}
-        description: "{{ post.description | strip_html | strip_newlines | escape | strip }}",
-        section: "Posts",
+        {%- assign title = item.title | newline_to_br | replace: "<br />", " " | replace: "<br/>", " " | strip_html | strip_newlines | escape | strip -%}
+        id: "{{ collection_name }}-{{ title | slugify }}",
+        title: '{{ title | escape | emojify | truncatewords: 13 }}',
+        description: "{{ item.description | strip_html | strip_newlines | escape | strip }}",
+        section: "{{ collection_name | capitalize }}",
         handler: () => {
-          {% if post.redirect == blank %}
-            window.location.href = "{{ post.url | relative_url }}";
-          {% elsif post.redirect contains '://' %}
-            window.open("{{ post.redirect }}", "_blank");
-          {% else %}
-            window.location.href = "{{ post.redirect | relative_url }}";
-          {% endif %}
+          window.location.href = "{{ item.url | relative_url }}";
         },
       },
     {%- endfor -%}
-  {%- endif -%}
-  {%- for collection in site.collections -%}
-    {%- if collection.label != 'posts' -%}
-      {%- for item in collection.docs -%}
-        {
-          {%- if item.inline -%}
-            {%- assign title = item.content | newline_to_br | replace: "<br />", " " | replace: "<br/>", " " | strip_html | strip_newlines | escape | strip -%}
-          {%- else -%}
-            {%- assign title = item.title | newline_to_br | replace: "<br />", " " | replace: "<br/>", " " | strip_html | strip_newlines | escape | strip -%}
-          {%- endif -%}
-          id: "{{ collection.label }}-{{ title | slugify }}",
-          title: '{{ title | escape | emojify | truncatewords: 13 }}',
-          description: "{{ item.description | strip_html | strip_newlines | escape | strip }}",
-          section: "{{ collection.label | capitalize }}",
-          {%- unless item.inline -%}
-            handler: () => {
-              window.location.href = "{{ item.url | relative_url }}";
-            },
-          {%- endunless -%}
-        },
-      {%- endfor -%}
-    {%- endif -%}
   {%- endfor -%}
   {%- if site.socials_in_search -%}
     {%- for social in site.data.socials -%}
       {%- case social[0] -%}
-        {%- when "acm_id" -%}
-          {%- assign social_id = "social-acm" -%}
-          {%- assign social_title = "ACM DL" -%}
-          {%- capture social_url %}"https://dl.acm.org/profile/{{ social[1] }}/"{% endcapture -%}
-        {%- when "arxiv_id" -%}
-          {%- assign social_id = "social-arxiv" -%}
-          {%- assign social_title = "arXiv" -%}
-          {%- capture social_url %}"https://arxiv.org/a/{{ social[1] }}.html"{% endcapture -%}
-        {%- when "blogger_url" -%}
-          {%- assign social_id = "social-blogger" -%}
-          {%- assign social_title = "Blogger" -%}
-          {%- capture social_url %}"{{ social[1] }}"{% endcapture -%}
         {%- when "bluesky_url" -%}
           {%- assign social_id = "social-bluesky" -%}
           {%- assign social_title = "Bluesky" -%}
@@ -123,10 +78,6 @@ ninja.data = [
           {%- assign social_id = "social-cv" -%}
           {%- assign social_title = "CV" -%}
           {%- capture social_url %}"{{ social[1] | relative_url }}"{% endcapture -%}
-        {%- when "dblp_url" -%}
-          {%- assign social_id = "social-dblp" -%}
-          {%- assign social_title = "DBLP" -%}
-          {%- capture social_url %}"{{ social[1] }}"{% endcapture -%}
         {%- when "discord_id" -%}
           {%- assign social_id = "social-discord" -%}
           {%- assign social_title = "Discord" -%}
@@ -151,18 +102,10 @@ ninja.data = [
           {%- assign social_id = "social-gitlab" -%}
           {%- assign social_title = "GitLab" -%}
           {%- capture social_url %}"https://gitlab.com/{{ social[1] }}"{% endcapture -%}
-        {%- when "hal_id" -%}
-          {%- assign social_id = "social-hal" -%}
-          {%- assign social_title = "HAL" -%}
-          {%- capture social_url %}"https://cv.hal.science/{{ social[1] }}"{% endcapture -%}
         {%- when "ieee_id" -%}
           {%- assign social_id = "social-ieee" -%}
           {%- assign social_title = "IEEE Xplore" -%}
           {%- capture social_url %}"https://ieeexplore.ieee.org/author/{{ social[1] }}/"{% endcapture -%}
-        {%- when "inspirehep_id" -%}
-          {%- assign social_id = "social-inspire" -%}
-          {%- assign social_title = "Inspire HEP" -%}
-          {%- capture social_url %}"https://inspirehep.net/authors/{{ social[1] }}"{% endcapture -%}
         {%- when "instagram_id" -%}
           {%- assign social_id = "social-instagram" -%}
           {%- assign social_title = "Instagram" -%}
@@ -195,50 +138,14 @@ ninja.data = [
           {%- assign social_id = "social-mastodon" -%}
           {%- assign social_title = "Mastodon" -%}
           {%- capture social_url %}"https://{{ social[1] }}"{% endcapture -%}
-        {%- when "medium_username" -%}
-          {%- assign social_id = "social-medium" -%}
-          {%- assign social_title = "Medium" -%}
-          {%- capture social_url %}"https://medium.com/@{{ social[1] }}"{% endcapture -%}
-        {%- when "orcid_id" -%}
-          {%- assign social_id = "social-orcid" -%}
-          {%- assign social_title = "ORCID" -%}
-          {%- capture social_url %}"https://orcid.org/{{ social[1] }}"{% endcapture -%}
-        {%- when "osf_id" -%}
-          {%- assign social_id = "social-osf" -%}
-          {%- assign social_title = "Open Science Framework" -%}
-          {%- capture social_url %}"https://osf.io/{{ social[1] }}/"{% endcapture -%}
         {%- when "pinterest_id" -%}
           {%- assign social_id = "social-pinterest" -%}
           {%- assign social_title = "Pinterest" -%}
           {%- capture social_url %}"https://www.pinterest.com/{{ social[1] }}"{% endcapture -%}
-        {%- when "publons_id" -%}
-          {%- assign social_id = "social-publons" -%}
-          {%- assign social_title = "Publons" -%}
-          {%- capture social_url %}"https://publons.com/a/{{ social[1] }}/"{% endcapture -%}
         {%- when "quora_username" -%}
           {%- assign social_id = "social-quora" -%}
           {%- assign social_title = "Quora" -%}
           {%- capture social_url %}"https://www.quora.com/profile/{{ social[1] }}"{% endcapture -%}
-        {%- when "research_gate_profile" -%}
-          {%- assign social_id = "social-researchgate" -%}
-          {%- assign social_title = "ResearchGate" -%}
-          {%- capture social_url %}"https://www.researchgate.net/profile/{{ social[1] }}/"{% endcapture -%}
-        {%- when "rss_icon" -%}
-          {%- assign social_id = "social-rss" -%}
-          {%- assign social_title = "RSS Feed" -%}
-          {%- capture social_url %}"{{ site.baseurl }}/feed.xml"{% endcapture -%}
-        {%- when "scholar_userid" -%}
-          {%- assign social_id = "social-scholar" -%}
-          {%- assign social_title = "Google Scholar" -%}
-          {%- capture social_url %}"https://scholar.google.com/citations?user={{ social[1] }}"{% endcapture -%}
-        {%- when "scopus_id" -%}
-          {%- assign social_id = "social-scopus" -%}
-          {%- assign social_title = "Scopus" -%}
-          {%- capture social_url %}"https://www.scopus.com/authid/detail.uri?authorId={{ social[1] }}"{% endcapture -%}
-        {%- when "semanticscholar_id" -%}
-          {%- assign social_id = "social-semanticscholar" -%}
-          {%- assign social_title = "Semantic Scholar" -%}
-          {%- capture social_url %}"https://www.semanticscholar.org/author/{{ social[1] }}"{% endcapture -%}
         {%- when "spotify_id" -%}
           {%- assign social_id = "social-spotify" -%}
           {%- assign social_title = "Spotify" -%}
@@ -290,10 +197,6 @@ ninja.data = [
           {%- assign social_id = "social-youtube" -%}
           {%- assign social_title = "YouTube" -%}
           {%- capture social_url %}"https://youtube.com/@{{ social[1] }}"{% endcapture -%}
-        {%- when "zotero_username" -%}
-          {%- assign social_id = "social-zotero" -%}
-          {%- assign social_title = "Zotero" -%}
-          {%- capture social_url %}"https://www.zotero.org/{{ social[1] }}"{% endcapture -%}
         {%- else -%}
           {%- assign social_id = "social-" | append: social[0] -%}
           {%- assign social_title = social[0] | capitalize -%}

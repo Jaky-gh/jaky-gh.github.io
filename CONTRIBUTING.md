@@ -31,7 +31,7 @@ The **Customization Agent** (`.github/agents/customize.agent.md`) helps users cu
 - Applies changes directly to your repository files
 - Provides step-by-step instructions for common customization tasks
 
-To use the customization agent, you need to have [GitHub Copilot](https://github.com/features/copilot) enabled in your repository. The agent can help with tasks like changing site information, updating your CV, adding publications, creating blog posts, customizing theme colors, and more.
+To use the customization agent, you need to have [GitHub Copilot](https://github.com/features/copilot) enabled in your repository. The agent can help with tasks like changing site information, updating your CV, adding project pages, customizing theme colors, and more.
 
 ### Documentation Agent
 
@@ -51,8 +51,7 @@ To enhance GitHub Copilot's effectiveness when working with specific file types,
 - **`.github/copilot-instructions.md`** – Main Copilot instructions with repository overview, build process, tech stack, project layout, CI/CD pipelines, and common pitfalls
 - **`.github/instructions/liquid-templates.instructions.md`** – Guidance for modifying Liquid template files (`.liquid`)
 - **`.github/instructions/yaml-configuration.instructions.md`** – Guidance for configuration and data files (`_config.yml`, `_data/**/*.yml`)
-- **`.github/instructions/bibtex-bibliography.instructions.md`** – Guidance for bibliography files (`.bib`, `_bibliography/**`)
-- **`.github/instructions/markdown-content.instructions.md`** – Guidance for content files across collections (`_books/`, `_news/`, `_pages/`, `_posts/`, `_projects/`, `_teachings/`)
+- **`.github/instructions/markdown-content.instructions.md`** – Guidance for content files across collections (`_pages/`, `_projects/`, `_teachings/`)
 - **`.github/instructions/javascript-scripts.instructions.md`** – Guidance for JavaScript files in `_scripts/`
 
 These files help Copilot agents understand project conventions, build requirements, and development workflows without requiring codebase exploration.
@@ -72,7 +71,7 @@ While these agents are designed to assist you, **they can make mistakes or produ
 - **Don't blindly apply changes** – Understand what changes are being made and why
 - **Run your site** – After applying changes, run your site locally and verify everything works as expected
 
-**Example:** If an agent suggests a BibTeX entry or configuration change, verify that the syntax is correct and matches the existing style in your repository before committing.
+**Example:** If an agent suggests a project entry or configuration change, verify that the syntax is correct and matches the existing style in your repository before committing.
 
 ### How to Enable Agents
 

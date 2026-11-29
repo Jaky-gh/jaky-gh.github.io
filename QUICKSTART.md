@@ -73,8 +73,6 @@ Once your site is running, explore these customization options:
 
 - **Profile picture:** Replace `assets/img/prof_pic.jpg` with your photo
 - **About page:** Edit `_pages/about.md` to write your bio
-- **Publications:** Add entries to `_bibliography/papers.bib`
-- **Blog posts:** Create files in `_posts/` with format `YYYY-MM-DD-title.md`
 
 ### Customize Appearance
 

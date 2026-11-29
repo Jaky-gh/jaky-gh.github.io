@@ -1,6 +1,6 @@
 # SEO Best Practices Guide
 
-This guide helps you optimize your al-folio website for search engines so your research and work are discoverable.
+This guide helps you optimize your al-folio website for search engines so your portfolio and work are discoverable.
 
 <!--ts-->
 
@@ -19,17 +19,12 @@ This guide helps you optimize your al-folio website for search engines so your r
   - [Search Console Setup](#search-console-setup)
     - [Google Search Console](#google-search-console)
     - [Bing Webmaster Tools](#bing-webmaster-tools)
-  - [Publication Indexing](#publication-indexing)
-    - [Google Scholar](#google-scholar)
-    - [DBLP (Computer Science)](#dblp-computer-science)
-    - [arXiv](#arxiv)
   - [Content Optimization](#content-optimization)
     - [Page Titles and Descriptions](#page-titles-and-descriptions)
     - [Heading Structure](#heading-structure)
     - [Image Optimization](#image-optimization)
     - [Internal Linking](#internal-linking)
-  - [RSS Feed for Discovery](#rss-feed-for-discovery)
-  - [Performance &amp; Mobile](#performance--mobile)
+  - [Performance & Mobile](#performance--mobile)
   - [SEO Checklist](#seo-checklist)
   - [Resources](#resources)
 
@@ -37,12 +32,11 @@ This guide helps you optimize your al-folio website for search engines so your r
 
 ## Overview
 
-SEO (Search Engine Optimization) makes your website discoverable on Google, Bing, and other search engines. For academics, this means:
+SEO (Search Engine Optimization) makes your website discoverable on Google, Bing, and other search engines. For this portfolio, this means:
 
-- Your research becomes discoverable when people search for your work
+- Your projects become discoverable when people search for your work
 - Your CV/bio appears in search results
-- Your publications rank higher
-- More citations and collaborations
+- Your projects and experience are easier to find
 
 al-folio includes SEO basics, but you can optimize further.
 
@@ -133,11 +127,11 @@ Open Graph is disabled by default. To enable:
 
 **Per-page OG images:**
 
-Add to the frontmatter of a blog post or page:
+Add to the frontmatter of a page:
 
 ```markdown
 ---
-layout: post
+layout: page
 title: My Research Paper
 og_image: /assets/img/paper-diagram.png
 ---
@@ -152,8 +146,7 @@ og_image: /assets/img/paper-diagram.png
 Schema.org is structured data that tells search engines what kind of content is on your page:
 
 - "This is a Person" (your bio page)
-- "This is a Publication" (your paper)
-- "This is a BlogPosting" (your article)
+- "This is a WebSite" (your portfolio)
 
 Benefits:
 
@@ -172,8 +165,7 @@ serve_schema_org: true # Change from false to true
 That's it! al-folio automatically marks up:
 
 - **Author info** (Person schema with name, URL, photo)
-- **Blog posts** (BlogPosting schema with date, title, description)
-- **Publications** (CreativeWork/ScholarlyArticle schema)
+- **Site metadata** (WebSite schema with page URL and description)
 
 ### What Gets Marked Up
 
@@ -181,18 +173,6 @@ That's it! al-folio automatically marks up:
 
 - Your name, photo, description
 - Links to your profiles (LinkedIn, GitHub, etc.)
-
-**Blog posts (BlogPosting):**
-
-- Title, date, author, description
-- Content
-- Publication date and modified date
-
-**Publications (ScholarlyArticle):**
-
-- Title, authors, abstract
-- Publication date, venue
-- URL and PDF links
 
 ---
 
@@ -247,82 +227,6 @@ Similar to Google Search Console but for Bing search:
 
 ---
 
-## Publication Indexing
-
-### Google Scholar
-
-**Goal:** Get your publications listed on Google Scholar so they show up in scholar search results.
-
-**Google Scholar auto-crawls:**
-
-- Your website automatically (if publicly accessible)
-- Your publications page if it has proper markup
-- PDFs linked from your site
-
-**To improve Scholar indexing:**
-
-1. **Ensure BibTeX has proper format:**
-
-   ```bibtex
-   @article{mykey,
-     title={Your Paper Title},
-     author={Your Name and Co-Author},
-     journal={Journal Name},
-     year={2024},
-     volume={1},
-     pages={1-10},
-     doi={10.1234/doi}
-   }
-   ```
-
-2. **Add PDFs to BibTeX:**
-
-   ```bibtex
-   @article{mykey,
-     # ... other fields ...
-     pdf={my-paper.pdf}  # File at assets/pdf/my-paper.pdf
-   }
-   ```
-
-3. **Submit to Google Scholar (optional):**
-   - Go to [Google Scholar Author Profile](https://scholar.google.com/citations)
-   - Create a profile
-   - Google will find your papers automatically within weeks
-
-4. **Wait 3-6 months** – Google Scholar takes time to index
-
----
-
-### DBLP (Computer Science)
-
-If your research is computer science related:
-
-1. Go to [DBLP](https://dblp.org/)
-2. Search for yourself or your papers
-3. If missing, [Submit via DBLP](https://dblp.org/db/contrib/) (requires account)
-4. DBLP will verify and add your work
-
----
-
-### arXiv
-
-If you have preprints:
-
-1. Go to [arXiv.org](https://arxiv.org/)
-2. Submit your preprint
-3. Once listed, arXiv automatically indexes it across search engines
-
-**Add arXiv link to BibTeX:**
-
-```bibtex
-@article{mykey,
-  # ... other fields ...
-  arxiv={2024.12345}  # arXiv ID
-}
-```
-
----
-
 ## Content Optimization
 
 ### Page Titles and Descriptions
@@ -341,7 +245,7 @@ description: >
 
 ```markdown
 ---
-layout: post
+layout: page
 title: Novel Deep Learning Architecture for Climate Modeling
 description: A new approach to improving climate model accuracy with deep learning
 ---
@@ -363,7 +267,7 @@ Use proper HTML heading hierarchy for both SEO and accessibility:
 ```markdown
 # H1: Main Page Title
 
-Use one H1 per page, usually your blog post or page title
+Use one H1 per page, usually your page title
 
 ## H2: Section Heading
 
@@ -405,7 +309,7 @@ Use one H1 per page, usually your blog post or page title
 Link between your own pages strategically:
 
 ```markdown
-See my [publication on climate AI](./publications/) or my [blog post on neural networks](/blog/2024/neural-networks/).
+Explore my [projects](/projects/) or read my [CV](/cv/).
 ```
 
 **Benefits:**
@@ -413,33 +317,6 @@ See my [publication on climate AI](./publications/) or my [blog post on neural n
 - Search engines crawl through your links
 - Users discover more of your content
 - Distributes "authority" across your site
-
----
-
-## RSS Feed for Discovery
-
-al-folio auto-generates an RSS feed at `/feed.xml`.
-
-**Why RSS matters:**
-
-- Content aggregators pick up your posts
-- Researchers can subscribe to your updates
-- Improves discoverability
-
-**Ensure your feed works:**
-
-```yaml
-# In _config.yml
-title: Your Site
-description: Your site description
-url: https://your-domain.com # MUST be complete URL
-```
-
-**Test your feed:**
-
-- Visit `https://your-site.com/feed.xml`
-- Should show XML with your recent posts
-- Try subscribing in a feed reader (Feedly, etc.)
 
 ---
 
@@ -495,22 +372,13 @@ Before considering your site "SEO optimized":
 
 - [ ] Every page has unique title (under 60 chars)
 - [ ] Every page has description (120-160 chars)
-- [ ] Blog posts have proper dates
 - [ ] Images have descriptive alt text
 - [ ] Headings follow proper hierarchy
-
-**Publications:**
-
-- [ ] BibTeX entries have proper format
-- [ ] PDFs linked from BibTeX
-- [ ] Submitted to Google Scholar (optional)
-- [ ] Indexed on DBLP or arXiv (if applicable)
 
 **Performance:**
 
 - [ ] Site loads under 3 seconds (check PageSpeed)
 - [ ] No broken links (use lighthouse or similar)
-- [ ] RSS feed works (check `/feed.xml`)
 
 ---
 
@@ -530,7 +398,7 @@ Before considering your site "SEO optimized":
 1. Enable Open Graph and Schema.org in `_config.yml`
 2. Set up Google Search Console and Bing Webmaster Tools
 3. Optimize your page titles and descriptions
-4. Add alt text to images and PDFs to your BibTeX
+4. Add alt text to images and link to your CV PDF
 5. Monitor search console regularly for indexing issues
 
 Your research will be more discoverable with these optimizations! 🔍
