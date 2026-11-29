@@ -1,6 +1,6 @@
 # Agent Guidelines for al-folio
 
-A simple, clean, and responsive Jekyll theme for academics.
+A personal portfolio built with Jekyll and the al-folio theme.
 
 ## Quick Links by Role
 
@@ -64,13 +64,12 @@ When modifying `_config.yml`, these **must be updated together**:
 - **Git & Commits:** For commit message format and Git practices, see [.github/GIT_WORKFLOW.md](.github/GIT_WORKFLOW.md).
 - **Code-Specific Instructions:** Consult the relevant instruction file for your code type.
 
-| File Type                                     | Instruction File                                                                                |
-| --------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Markdown content (`_posts/`, `_pages/`, etc.) | [markdown-content.instructions.md](.github/instructions/markdown-content.instructions.md)       |
-| YAML config (`_config.yml`, `_data/`)         | [yaml-configuration.instructions.md](.github/instructions/yaml-configuration.instructions.md)   |
-| BibTeX (`_bibliography/`)                     | [bibtex-bibliography.instructions.md](.github/instructions/bibtex-bibliography.instructions.md) |
-| Liquid templates (`_includes/`, `_layouts/`)  | [liquid-templates.instructions.md](.github/instructions/liquid-templates.instructions.md)       |
-| JavaScript (`_scripts/`)                      | [javascript-scripts.instructions.md](.github/instructions/javascript-scripts.instructions.md)   |
+| File Type                                                 | Instruction File                                                                              |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Markdown content (`_pages/`, `_projects/`, `_teachings/`) | [markdown-content.instructions.md](.github/instructions/markdown-content.instructions.md)     |
+| YAML config (`_config.yml`, `_data/`)                     | [yaml-configuration.instructions.md](.github/instructions/yaml-configuration.instructions.md) |
+| Liquid templates (`_includes/`, `_layouts/`)              | [liquid-templates.instructions.md](.github/instructions/liquid-templates.instructions.md)     |
+| JavaScript (`_scripts/`)                                  | [javascript-scripts.instructions.md](.github/instructions/javascript-scripts.instructions.md) |
 
 ## Common Issues
 

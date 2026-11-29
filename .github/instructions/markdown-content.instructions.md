@@ -1,5 +1,5 @@
 ---
-applyTo: "_books/**/*.md,_news/**/*.md,_pages/**/*.md,_posts/**/*.md,_projects/**/*.md,_teachings/**/*.md"
+applyTo: "_pages/**/*.md,_projects/**/*.md,_teachings/**/*.md"
 ---
 
 # Content Files (Markdown) Instructions
@@ -8,40 +8,13 @@ applyTo: "_books/**/*.md,_news/**/*.md,_pages/**/*.md,_posts/**/*.md,_projects/*
 
 Content in al-folio is organized by type:
 
-- **\_books/** – Book reviews and summaries
-- **\_news/** – News/announcements
-- **\_pages/** – Static pages (about, CV, publications, projects, etc.)
-- **\_posts/** – Blog posts (format: `YYYY-MM-DD-title.md`)
+- **\_pages/** – Static pages (about, CV, projects, repositories, etc.)
 - **\_projects/** – Project showcase entries
 - **\_teachings/** – Course and teaching information
 
 ## Frontmatter Structure
 
 Every markdown file requires YAML frontmatter at the top. The structure varies by content type.
-
-### Book Frontmatter (\_books/)
-
-```yaml
----
-layout: book-review
-title: Book Title
-author: Book Author Name
-publisher: Publisher Name
-year: 2023
-rating: 8/10
-img: /assets/img/book-cover.jpg
----
-```
-
-### News Frontmatter (\_news/)
-
-```yaml
----
-layout: post
-title: News Title
-date: YYYY-MM-DD
----
-```
 
 ### Page Frontmatter (\_pages/)
 
@@ -53,20 +26,6 @@ permalink: /pathname/
 description: Brief description for metadata
 ---
 ```
-
-### Blog Post Frontmatter (\_posts/)
-
-```yaml
----
-layout: post
-title: Post Title
-date: YYYY-MM-DD
-categories: category-name
-description: Brief description
----
-```
-
-**Important:** Post filenames MUST follow format: `YYYY-MM-DD-title.md` (hyphen-separated words)
 
 ### Project Frontmatter (\_projects/)
 
@@ -91,19 +50,6 @@ description: Course description
 ```
 
 ## Special Frontmatter Fields
-
-### For Books
-
-- **author:** Author name or comma-separated list
-- **publisher:** Publisher name
-- **year:** Publication year
-- **rating:** Personal rating (e.g., `8/10`)
-- **img:** Path to book cover image (`/assets/img/...`)
-
-### For Blog Posts
-
-- **categories:** Tag for post organization (single word, no spaces)
-- **related_posts:** Set to `false` to disable related posts display (useful for short posts)
 
 ### For Projects
 
@@ -145,7 +91,6 @@ _italic text_
 - `{% include figure.liquid ... %}` – Responsive images with captions
 - `{% include audio.liquid ... %}` – Audio player
 - `{% include video.liquid ... %}` – Video player
-- `{% include bib_search.liquid ... %}` – Bibliography search
 - `{% include calendar.liquid ... %}` – Event calendar
 
 #### Math Support
@@ -177,19 +122,11 @@ def hello():
 ### Jekyll Features Available
 
 - **Liquid variables:** `{{ site.title }}`, `{{ page.title }}`
-- **Collections:** `{{ site.posts }}`, `{{ site.projects }}`
+- **Collections:** `{{ site.projects }}`, `{{ site.teachings }}`
 - **Filters:** `| date: format`, `| where: key value`
 - **Tags:** `{% if condition %} ... {% endif %}`
 
 ## Common Content Patterns
-
-### Creating a Blog Post
-
-1. Create file: `_posts/YYYY-MM-DD-my-post.md`
-2. Add frontmatter with `layout: post`, `title`, `date`, `categories`
-3. Write markdown content
-4. Test: `docker compose up` → http://localhost:8080/blog
-5. Post will appear in reverse chronological order
 
 ### Creating a Project Entry
 
@@ -209,7 +146,7 @@ def hello():
 ```markdown
 [About Me](/about/)
 [My CV](/cv/)
-[Blog Post]({% link _posts/2023-01-15-my-post.md %})
+[Projects](/projects/)
 ```
 
 ## Testing & Validation
@@ -229,17 +166,9 @@ def hello():
 
 ### Common Issues
 
-- **Post not appearing:** Check `date` is today or earlier, filename format is correct
 - **Images not loading:** Verify path starts with `/assets/`, file exists
-- **Related posts error:** Content has no meaningful words; add more text or set `related_posts: false`
 
 ## File Naming Conventions
-
-### Blog Posts
-
-- Format: `YYYY-MM-DD-title-with-hyphens.md`
-- Example: `2023-12-25-christmas-post.md`
-- Words separated by hyphens, no spaces
 
 ### Projects
 

@@ -2,11 +2,11 @@
 
 ## Repository Overview
 
-**al-folio** is a simple, clean, and responsive [Jekyll](https://jekyllrb.com/) theme for academics and researchers. It enables users to create professional portfolio and blog websites with minimal configuration. The repository serves both as a template and as a reference implementation.
+This is Anthony Truong’s personal portfolio, built with Jekyll and the al-folio theme. News, blog, books, and publication features have been removed.
 
 - **Type:** Jekyll static site generator template
 - **Target Users:** Academics, researchers, and professionals
-- **Key Features:** CV display, publication bibliography, blog posts, projects, news/announcements, course listings
+- **Key Features:** About page, CV, projects, repository cards, and course layouts
 
 ## Tech Stack & Versions
 
@@ -20,12 +20,8 @@
 
 **Build Dependencies (from Gemfile):**
 
-- `classifier-reborn` – Related posts calculation
-- `jekyll-archives-v2` – Archive page generation
 - `jekyll-jupyter-notebook` – Jupyter notebook embedding
 - `jekyll-minifier` – CSS/JS minification
-- `jekyll-paginate-v2` – Pagination
-- `jekyll-scholar` – Bibliography management
 - `jekyll-tabs` – Tab UI components
 - `jekyll-toc` – Table of contents generation
 - `jemoji` – Emoji support
@@ -90,14 +86,11 @@ bundle exec jekyll serve --port 4000   # Run at http://localhost:4000
 
 ### Root Directory Structure
 
-- `_bibliography/papers.bib` – BibTeX bibliography for publications
 - `_config.yml` – **Primary configuration file** (title, author, URLs, baseurl, feature flags)
-- `_data/` – YAML data files (socials.yml, coauthors.yml, cv.yml, citations.yml, venues.yml, repositories.yml)
+- `_data/` – YAML data files (socials.yml, cv.yml, repositories.yml)
 - `_includes/` – Reusable Liquid template components
-- `_layouts/` – Page layout templates (about.liquid, post.liquid, bib.liquid, distill.liquid, cv.liquid, etc.)
-- `_news/` – News/announcement entries
-- `_pages/` – Static pages (about.md, cv.md, publications.md, projects.md, teaching.md, etc.)
-- `_posts/` – Blog posts (format: YYYY-MM-DD-title.md)
+- `_layouts/` – Page layout templates (about.liquid, page.liquid, cv.liquid, course.liquid)
+- `_pages/` – Static pages (about.md, cv.md, projects.md, repositories.md, 404.md)
 - `_projects/` – Project showcase entries
 - `_sass/` – SCSS stylesheets
 - `_scripts/` – JavaScript files for functionality
@@ -135,10 +128,9 @@ When making changes:
   - **Fails PRs if code is not properly formatted**
   - Generates HTML diff artifact on failure
   - Must install prettier locally to avoid failures: `npm install prettier @shopify/prettier-plugin-liquid`
-- **broken-links.yml, broken-links-site.yml** – Link validation
+- **broken-links-site.yml** – Link validation
 - **axe.yml** – Accessibility testing
 - **codeql.yml** – Security scanning
-- **update-citations.yml** – Automatic citation updates
 - **render-cv.yml** – CV rendering from RenderCV format
 
 ### Pre-commit Requirements
@@ -206,23 +198,7 @@ bundle exec jekyll build
 - **Docker:** `docker compose down` then `docker compose up`
 - **Ruby:** Kill process: `lsof -i :4000 | grep LISTEN | awk '{print $2}' | xargs kill`
 
-### Related Posts Errors ("Zero vectors cannot be normalized")
-
-- **Cause:** Empty blog posts or posts with only stop words confuse classifier-reborn
-- **Solution:** Add meaningful content to posts, or set `related_posts: false` in post frontmatter
-
 ## File Format Specifications
-
-### Blog Post Frontmatter (\_posts/)
-
-```yaml
----
-layout: post
-title: Post Title
-date: YYYY-MM-DD
-categories: category-name
----
-```
 
 ### Project Frontmatter (\_projects/)
 
@@ -235,12 +211,6 @@ img: /assets/img/project-image.jpg
 importance: 1
 ---
 ```
-
-### BibTeX Format (papers.bib)
-
-- Standard BibTeX format
-- al-folio supports custom keywords: `pdf`, `code`, `preview`, `doi`, etc.
-- Check CUSTOMIZE.md for custom bibtex keyword documentation
 
 ## Trust These Instructions
 

@@ -2,7 +2,7 @@
 
 **Get your al-folio site running in 5 minutes.** This guide is for users who just want a working website quickly without deep customization.
 
-> **Video Tutorial:** Watch a walkthrough of these steps [here](assets/video/tutorial_al_folio.mp4)
+> **Video Tutorial:** Watch the [upstream al-folio walkthrough](https://github.com/alshedivat/al-folio/blob/main/assets/video/tutorial_al_folio.mp4).
 
 <!--ts-->
 
@@ -73,8 +73,6 @@ Once your site is running, explore these customization options:
 
 - **Profile picture:** Replace `assets/img/prof_pic.jpg` with your photo
 - **About page:** Edit `_pages/about.md` to write your bio
-- **Publications:** Add entries to `_bibliography/papers.bib`
-- **Blog posts:** Create files in `_posts/` with format `YYYY-MM-DD-title.md`
 
 ### Customize Appearance
 

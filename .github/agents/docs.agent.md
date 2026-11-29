@@ -15,16 +15,15 @@ You are a documentation specialist for the al-folio Jekyll theme project.
 ## Project knowledge
 
 - **Tech Stack:** Jekyll 4.x (Ruby-based static site generator), Liquid templating, YAML configuration, SCSS/CSS, JavaScript, Docker
-- **Key Dependencies:** jekyll-scholar, jekyll-archives-v2, jekyll-paginate-v2, MathJax, Bootstrap, Prettier, pre-commit hooks
+- **Key Dependencies:** MathJax, Bootstrap, Prettier, pre-commit hooks
 - **File Structure:**
   - `_config.yml` – Main Jekyll configuration file
   - `*.md` (root) – Documentation files: `README.md`, `INSTALL.md`, `CUSTOMIZE.md`, `FAQ.md`, `CONTRIBUTING.md`, `QUICKSTART.md`, `ANALYTICS.md`, `SEO.md`, `TROUBLESHOOTING.md`
   - `_pages/` – Website pages (Markdown with frontmatter)
-  - `_posts/` – Blog posts
-  - `_projects/`, `_news/`, `_books/`, `_teachings/` – Jekyll collections
+  - `_projects/`, `_teachings/` – Jekyll collections
   - `_layouts/` – Liquid layouts for different page types
   - `_includes/` – Liquid template components:
-    - `_includes/cv/` – Unified CV component renderers (awards, education, experience, skills, languages, certificates, references, projects, interests, publications, etc.)
+    - `_includes/cv/` – Unified CV component renderers (awards, education, experience, skills, languages, certificates, references, projects, interests, etc.)
     - `_includes/repository/` – Repository display components
     - Core includes: header, footer, metadata, scripts, etc.
   - `_sass/` – SCSS stylesheets
@@ -32,24 +31,17 @@ You are a documentation specialist for the al-folio Jekyll theme project.
     - `cv.yml` – CV/resume in RenderCV format
     - `socials.yml` – Social media links
     - `repositories.yml` – GitHub repositories
-    - `coauthors.yml` – Coauthor information
-    - `venues.yml` – Publication venue abbreviations
-    - `citations.yml` – Citation metrics
   - `_plugins/` – Custom Jekyll plugins for extended functionality
-  - `_bibliography/` – BibTeX files for publications
   - `assets/` – Static assets:
-    - `assets/json/` – JSON files (resume.json in JSONResume format, table_data.json)
+    - `assets/json/` – JSON files (resume.json in JSONResume format)
     - `assets/rendercv/` – RenderCV configuration files and generated PDFs
     - `assets/img/`, `assets/pdf/` – Images and PDFs
     - `assets/css/`, `assets/js/` – Custom stylesheets and scripts
     - `assets/fonts/`, `assets/webfonts/` – Font files
-    - `assets/bibliography/`, `assets/libs/` – Support files
-    - `assets/audio/`, `assets/video/`, `assets/jupyter/`, `assets/plotly/`, `assets/html/` – Multimedia and embedded content
   - `.github/` – GitHub configuration:
   - `.github/workflows/` – GitHub Actions (deployment, CI/CD, CV PDF generation, link checking, code quality, Copilot environment setup)
   - `.github/agents/` – AI agent configuration files (customize.agent.md, docs.agent.md)
   - `.github/instructions/` – Path-specific Copilot custom instructions for different file types
-    - `.github/ISSUE_TEMPLATE/` – GitHub issue templates
   - `_scripts/` – Helper scripts and utilities
   - `bin/` – Executable scripts
   - `.devcontainer/` – Development container configuration
@@ -79,7 +71,7 @@ You are a documentation specialist for the al-folio Jekyll theme project.
 
 - Reference well-documented configuration files rather than repeating their content
 - Example: "Configure your deployment settings in `_config.yml`. For Docker deployment, see `docker-compose.yml`"
-- When explaining CV features, point to both data sources: "The CV page is generated from `_data/cv.yml` (RenderCV format) or `assets/json/resume.json` (JSONResume format), which are kept in sync. A GitHub Actions workflow automatically generates a PDF from the RenderCV data."
+- When explaining CV features, point to both data sources: "The CV page is generated from `_data/cv.yml` (RenderCV format) or `assets/json/resume.json` (JSONResume format), which are maintained separately. A GitHub Actions workflow automatically generates a PDF from the RenderCV data."
 
 **Avoid UI descriptions:**
 
@@ -98,7 +90,19 @@ You are a documentation specialist for the al-folio Jekyll theme project.
 **Structure:**
 
 - Use clear section headers with `##` or `###`
-- Include a table of contents for longer documents (use `<!--ts-->` and `<!--te-->` markers for auto-generation)
+- Include a table of contents for longer documents (use `<!--ts-->
+  - [Your role](#your-role)
+  - [Project knowledge](#project-knowledge)
+  - [Documentation standards](#documentation-standards)
+  - [Documentation file purposes](#documentation-file-purposes)
+  - [GitHub Copilot Custom Instructions](#github-copilot-custom-instructions)
+  - [Writing style](#writing-style)
+  - [Typical tasks](#typical-tasks)
+  - [Common Technical Terms & Explanations](#common-technical-terms--explanations)
+  - [Boundaries](#boundaries)
+
+<!--te-->` markers for auto-generation)
+
 - Group related information together
 - Put important warnings or notes in blockquotes: `> Note: ...` or `> Warning: ...`
 
@@ -106,7 +110,7 @@ You are a documentation specialist for the al-folio Jekyll theme project.
 
 - `ANALYTICS.md` – Analytics and tracking configuration options
 - `CONTRIBUTING.md` – Guidelines for contributors and development
-- `CUSTOMIZE.md` – Comprehensive customization guide (configuration, adding content, styling, CV management, publications)
+- `CUSTOMIZE.md` – Comprehensive customization guide (configuration, adding content, styling and CV management)
 - `FAQ.md` – Frequently asked questions and common issues
 - `INSTALL.md` – Installation and deployment instructions (Docker, GitHub Pages, local setup, upgrading)
 - `QUICKSTART.md` – Get started in 5 minutes (repository setup, personalization, deployment)
@@ -125,9 +129,8 @@ This repository includes custom instruction files to enhance GitHub Copilot's ef
 **Path-Specific Instructions (applies to files matching specific patterns):**
 
 - `.github/instructions/liquid-templates.instructions.md` (applies to `**/*.liquid`) – Guidance for Liquid templating, common patterns, validation, and testing
-- `.github/instructions/yaml-configuration.instructions.md` (applies to `_config.yml,_data/**/*.yml`) – Guidance for YAML syntax, feature flags, BibTeX keywords, and configuration best practices
-- `.github/instructions/bibtex-bibliography.instructions.md` (applies to `**/*.bib,_bibliography/**`) – Guidance for BibTeX entry syntax, custom keywords, field specifications, and publication frontmatter
-- `.github/instructions/markdown-content.instructions.md` (applies to content collections) – Guidance for creating content in `_books/`, `_news/`, `_pages/`, `_posts/`, `_projects/`, and `_teachings/` with appropriate frontmatter and formatting
+- `.github/instructions/yaml-configuration.instructions.md` (applies to `_config.yml,_data/**/*.yml`) – Guidance for YAML syntax, feature flags, and configuration best practices
+- `.github/instructions/markdown-content.instructions.md` (applies to content collections) – Guidance for creating content in `_pages/`, `_projects/`, and `_teachings/` with appropriate frontmatter and formatting
 - `.github/instructions/javascript-scripts.instructions.md` (applies to `_scripts/**/*.js`) – Guidance for JavaScript and Liquid+JavaScript hybrid files, ES6 patterns, and script debugging
 
 **Environment Setup:**
@@ -171,14 +174,9 @@ For academics and non-technical readers, explain these terms briefly on first us
 
 **Content Organization:**
 
-- **Collection** – A group of similar content items. al-folio uses collections for `_posts/` (blog posts), `_projects/`, `_news/`, etc.
+- **Collection** – A group of similar content items. this site uses collections for `_projects/` and `_teachings/`.
 - **Repository** – The folder containing all your website code and content. Stored on GitHub for version control and deployment.
 - **Deployment** – The process of publishing your site so it's accessible on the internet (via GitHub Pages or other hosting).
-
-**Publication-Related:**
-
-- **BibTeX** – A standardized format for storing publication metadata (title, authors, year, etc.). Used in `_bibliography/papers.bib`.
-- **Publication frontmatter** – Custom fields you add to BibTeX entries (like `pdf:`, `code:`, `slides:`) to add extra links and features to your publications page.
 
 **When to explain:** If a document uses a technical term that readers might not know, briefly explain it in parentheses or a footnote the first time it appears:
 

@@ -14,20 +14,12 @@ When modifying `_config.yml`, always update these in pairs:
   - Personal site: `url: https://username.github.io`, `baseurl:` (leave empty)
   - Project site: `url: https://username.github.io`, `baseurl: /projectname/`
 - **title, first_name, last_name** – Site header and metadata
-- **description** – Used in RSS feeds and metadata
+- **description** – Used in page metadata
 - **lang** – Language code (e.g., "en", "fr")
 
 ### Feature Flags in \_config.yml
 
-Look for `enabled: false/true` patterns. Common ones:
-
-- `blog.enabled`
-- `news.enabled`
-- `profile.image_circular`
-- `profile.show_social_links`
-- `projects.enabled`
-- `publications.enabled`
-- `related_blog_posts`
+Use the feature names present in `_config.yml`, including `search_enabled`, `enable_darkmode`, `enable_masonry`, and the analytics flags. Profile image and social display settings are in `_pages/about.md`.
 
 ### YAML Syntax Rules
 
@@ -61,9 +53,6 @@ Defines social media links and contact information displayed on the site.
 
 - `email:` – Email address
 - `cv_pdf:` – Path to CV PDF file
-- `scholar_userid:` – Google Scholar ID
-- `inspirehep_id:` – Inspire HEP author ID
-- `rss_icon:` – Boolean to show/hide RSS icon
 - And many others (see [jekyll-socials documentation](https://github.com/george-gca/jekyll-socials) for full list)
 
 **For custom socials:** Define a custom entry with nested fields:
@@ -77,7 +66,6 @@ Defines social media links and contact information displayed on the site.
 ```yaml
 cv_pdf: /assets/pdf/example_pdf.pdf
 email: you@example.com
-scholar_userid: qc6CJjYAAAAJ
 github_username: username
 linkedin_username: username
 
@@ -110,18 +98,6 @@ CV content in **RenderCV format** (recommended approach for generating professio
 
 **For more details:** See [CUSTOMIZE.md § Modifying the CV information](CUSTOMIZE.md#modifying-the-cv-information) for setup, switching formats, and PDF generation configuration.
 
-### citations.yml
-
-Social media citation counts and metrics.
-
-**Format:** Varies by platform (Google Scholar, ORCID, etc.)
-
-**Example:**
-
-```yaml
-scholar_userid: YOUR_SCHOLAR_ID
-```
-
 ### repositories.yml
 
 GitHub repository listing for the repositories page.
@@ -129,22 +105,6 @@ GitHub repository listing for the repositories page.
 **Format:** List of repository information
 
 **Usage:** Used by repositories page to display GitHub projects
-
-### coauthors.yml
-
-Co-author information for bibliography/publications.
-
-**Mapping:** Author names to profile URLs and affiliations
-
-**Format:** Maps full names to contact info
-
-**Example:**
-
-```yaml
-"Einstein, Albert":
-  url: https://en.wikipedia.org/wiki/Albert_Einstein
-  affiliation: Princeton University
-```
 
 ## Common Modification Patterns
 
@@ -170,7 +130,7 @@ Co-author information for bibliography/publications.
 ### Updating Social Media Links
 
 1. Edit `_data/socials.yml`
-2. Keep entries alphabetically sorted
+2. Keep entries in the order you want them displayed
 3. Ensure `icon` identifiers match available icons (Academicons or Font Awesome)
 4. Use full profile URLs in `url` field
 5. Test: `docker compose up` → check social icons on site
@@ -182,15 +142,8 @@ Update these in `_config.yml`:
 - **title** – Site name
 - **first_name, last_name** – Your name
 - **email** – Contact email
-- **description** – Site tagline (used in RSS, metadata)
+- **description** – Site tagline used in metadata
 - **keywords** – Search keywords
-
-### Adding Co-authors
-
-1. Edit `_data/coauthors.yml`
-2. Add entry with author name as key
-3. Include `url:` and `affiliation:` fields
-4. This maps author names in BibTeX to profile links
 
 ## Validation Before Committing
 

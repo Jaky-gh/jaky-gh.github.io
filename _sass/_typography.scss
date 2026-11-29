@@ -23,6 +23,28 @@ hr {
   border-top: 1px solid var(--global-divider-color);
 }
 
+// Page titles and descriptions used by About, CV, and project pages.
+
+.post-title {
+  mjx-container[jax="CHTML"][display="true"] {
+    display: unset;
+  }
+}
+
+.post-description {
+  margin-bottom: 2rem;
+  font-size: 0.875rem;
+
+  a {
+    color: inherit;
+
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
+  }
+}
+
 table {
   td,
   th {

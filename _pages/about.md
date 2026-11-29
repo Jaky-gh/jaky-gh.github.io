@@ -8,20 +8,9 @@ profile:
   align: right
   image: prof_pic.jpg
   image_circular: false
-  more_info: 
+  more_info:
 
-selected_papers: false
 social: true
-
-announcements:
-  enabled: true
-  scrollable: true
-  limit: 5
-
-latest_posts:
-  enabled: true
-  scrollable: true
-  limit: 3
 ---
 
 Hi, I’m **Anthony Truong**, a software engineer with experience in building backend and full-stack applications. My background is in **Computer Science**, and I recently graduated with **Master’s degree in Information Systems at Stevens Institute of Technology** to further strengthen my skills in software engineering, systems design, and data-driven technologies.
